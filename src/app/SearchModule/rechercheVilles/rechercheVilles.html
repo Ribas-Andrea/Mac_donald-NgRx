@@ -11,9 +11,7 @@
             alt="Logo Rechercher" 
             style="cursor: pointer; width:24px;"> 
         </button>
-        @if(_getVilleSelectionnee.invalid && isSubmited()){
-          <small>Veuillez saisir une ville avant de lancer la recherche</small>
-        } @else {
+        @if(!(_getVilleSelectionnee.invalid && isSubmited())){
           @if (villes | async; as propositions) {
             @if (propositions.length > 0) {
               <div class="liste-suggestions">
@@ -26,8 +24,10 @@
             }
           }
         }
-        
     </div>
+    @if(_getVilleSelectionnee.invalid && isSubmited()){
+      <small>Veuillez saisir une ville avant de lancer la recherche</small>
+    }
   </form>
 </div>
 
