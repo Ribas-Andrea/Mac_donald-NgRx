@@ -39,6 +39,11 @@ describe('Carte', () => {
     expect(credit?.textContent).toContain('OpenStreetMap');
   });
 
+  it('précise que le projet est sans lien avec la marque', () => {
+    const credit = fixture.nativeElement.querySelector('.leaflet-control-attribution');
+    expect(credit?.textContent).toContain('sans lien avec McDonald’s');
+  });
+
   it('affiche un marqueur par restaurant trouvé', async () => {
     store.dispatch(chargerRestaurants({ restaurants: [restaurant, { ...restaurant, place_id: 2, lon: '-0.62' }] }));
     await fixture.whenStable();

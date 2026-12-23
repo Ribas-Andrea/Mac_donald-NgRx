@@ -1,5 +1,7 @@
 # MacDonaldFrontendAngular
 
+> **Projet de formation**, réalisé pour apprendre et sans but commercial. Il n'a aucun lien avec McDonald's, qui ne l'a ni commandé ni approuvé. La marque appartient à son propriétaire. Les restaurants affichés viennent des données ouvertes d'OpenStreetMap.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
 
 ## Development server
