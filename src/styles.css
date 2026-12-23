@@ -10,3 +10,8 @@
     border: none;
     cursor: pointer;
 }
+
+/* Crédit OpenStreetMap placé sous la recherche */
+.leaflet-top.leaflet-right {
+    top: 76px;
+}

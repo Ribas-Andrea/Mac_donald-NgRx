@@ -97,6 +97,8 @@ export class Carte {
 
   onMapReady(map: Map) {
     this.map = map;
+    // Crédit OpenStreetMap en haut : en bas, il est caché par le bandeau du restaurant
+    this.map.attributionControl.setPosition('topright');
     this.map.setView([
       this.latitude(),
       this.longitude()
