@@ -112,10 +112,21 @@ export class RechercheVilles {
   }
 
   selectionnerVille(ville: ResultatNominatim) {
-    this._getVilleSelectionnee.setValue(ville.display_name, { emitEvent: false });
+    // Nom court (ville, code postal, pays) : avec l'adresse complète, aucun restaurant n'est trouvé
+    const nomVille = this.libellePropositionsVilles(ville);
+    this._getVilleSelectionnee.setValue(nomVille, { emitEvent: false });
+
+    // Déplace la carte vers la ville choisie :
+    this.latitude.set(Number(ville.lat));
+    this.longitude.set(Number(ville.lon));
+    this.villeRecherchee.emit({
+      latitude: this.latitude(),
+      longitude: this.longitude()
+    });
+
     this.store.dispatch(
       selectionnerVille({
-        villeSelectionne: ville.display_name
+        villeSelectionne: nomVille
       })
     );
     this.store.dispatch(

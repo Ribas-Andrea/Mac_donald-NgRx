@@ -1,4 +1,4 @@
-import { Component, effect, inject, input } from '@angular/core';
+import { ChangeDetectorRef, Component, effect, inject, input } from '@angular/core';
 import { LeafletDirective, LeafletLayersDirective } from '@bluehalo/ngx-leaflet';
 import { Store } from '@ngrx/store';
 import { Icon, icon, latLng, Map, marker, tileLayer } from 'leaflet';
@@ -17,6 +17,9 @@ import { afficheRestaurants } from '../../NgRx-Store/recherche.selectors';
 export class Carte {
 
   private map?: Map;
+
+  // Pour prévenir Angular que les marqueurs ont changé :
+  private detecteurChangement = inject(ChangeDetectorRef);
 
   // Service NgRx Store : 
   private store = inject(Store);
@@ -88,6 +91,9 @@ export class Carte {
           });
         this.marqueurs.push(marqueur);
       });
+
+      // Sans cela, les nouveaux marqueurs ne s'affichent pas sur la carte
+      this.detecteurChangement.markForCheck();
 
       if (this.map) {
         this.map.setView([lat, lon], 13);
